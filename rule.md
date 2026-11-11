@@ -62,3 +62,9 @@ This document establishes the architecture rules, coding standards, and deployme
    - Every feature update or bug fix must be staged (`git add .`), committed with conventional commit messages (`feat: ...`, `fix: ...`, `docs: ...`), and pushed directly to `origin master`.
 2. **GitHub Pages URL**:
    - Live Demo: `https://sinliongtoo.github.io/fspire_ordid_retrospective/`
+
+3. **PWA (installable web app)**:
+   - `manifest.webmanifest` + `sw.js` + `pwa.js` + `assets/icons/`. Every page's `<head>` loads `pwa.js` and links the manifest.
+   - `sw.js` is network-first. **Bump `CACHE` (e.g. `orid-v1` → `orid-v2`) whenever the `SHELL` precache list changes** or a new page/file is added.
+4. **Quotes data lives in one place**: `mindful_quotes_data.js`. Do not paste the data inline into `mindful_quotes.html` again (it doubled the page to 760 KB).
+5. **Phone speech rules (mindful_quotes.html)**: first `speechSynthesis.speak()` must run synchronously in the tap handler (no `setTimeout`/`await` before it); only `cancel()` when `speaking || pending`; keep the per-utterance timeout fallback; hold a Screen Wake Lock during auto-play and release it on stop / sleep timer.

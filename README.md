@@ -109,6 +109,34 @@ flowchart TD
 
 ---
 
+## 📱 安裝成手機 App (PWA) 與自動朗讀
+
+本專案是可安裝的 Web App（PWA）：
+
+- **安裝**：iPhone Safari →「分享」→「加入主畫面」；Android Chrome → ⋮ →「安裝應用程式／加到主畫面」。安裝後全螢幕開啟，圖示為 🧭 羅盤，長按圖示可直接開「正念金句」。
+- **離線使用**：`sw.js` 採「網路優先、離線用快取」：有網路時永遠拿最新版，沒網路時用上次看過的版本（含 1000 句金句資料）。
+- **LINE 內開啟**：會自動轉到手機真正的瀏覽器（`?openExternalBrowser=1`），因為 LINE 內建瀏覽器常無法朗讀。
+
+### 正念金句：手機上的自動播放
+
+語音使用瀏覽器內建的 Web Speech API（`speechSynthesis`），受手機系統限制：
+
+| 情況 | iPhone（Safari／主畫面 App） | Android（Chrome／App） |
+|---|---|---|
+| 螢幕開著、頁面在前景 | ✅ 正常自動播放 | ✅ 正常自動播放 |
+| 螢幕鎖定或關閉 | ❌ 立刻停止 | ❌ 可能多念一兩句後停止 |
+| 切到其他 App | ❌ 停止 | ❌ 停止 |
+
+因此：
+
+- **自動播放時螢幕保持開啟**：按「🎧 自動語音朗讀」後，頁面透過 Screen Wake Lock API 要求螢幕不要自動變暗、鎖定，播放列顯示「🔆 螢幕保持開啟」。按停止、或「⏲ 定時停止」時間到即解除，恢復手機原本的鎖定設定。支援 Android Chrome 與 iOS 16.4 以上；不支援的瀏覽器會顯示 ⚠️ 提示。省電模式下系統可能拒絕。
+- **手動鎖定或切到其他 App**：朗讀會停在當前這一句（不會無聲地一直跳句）；回到頁面會自動續播，或按「▶️ 繼續朗讀」。
+- **朗讀語言／語速**：🔈 英文、中文（優先 zh-TW 語音）或英+中；語速 0.7×–1.2×，設定會記住。
+- **聽不到聲音**：頁面會顯示提示卡（關閉 iPhone 靜音鍵、調高媒體音量、改用 Chrome／Safari 等）。
+- 若要真正在螢幕關閉時播放，需改成預先錄製的音檔（`<audio>` + Media Session），目前未採用。
+
+---
+
 ## 🛠️ 本機離線使用方式 (Offline Usage)
 
 若不想部署至網路，亦可直接於本機離線開啟：
@@ -125,3 +153,5 @@ flowchart TD
 - [orid_life_compass.html](file:///c:/Users/tu-hs/OneDrive/文件/2022_0308_MASA/2022-0708/Projects_antigravity/ORID_discuss/orid_life_compass.html): 本地應用程式主檔案（與 `index.html` 保持同步）。
 - [orid_pyraidm.html](file:///c:/Users/tu-hs/OneDrive/文件/2022_0308_MASA/2022-0708/Projects_antigravity/ORID_discuss/orid_pyraidm.html): 簡化版的思維決策工作區（早期版本）。
 - [fspire-life-manager (1).html](file:///c:/Users/tu-hs/OneDrive/文件/2022_0308_MASA/2022-0708/Projects_antigravity/ORID_discuss/fspire-life-manager%20(1).html): 生活管理與日記備份工具（早期版本）。
+- [mindful_quotes.html](mindful_quotes.html) + [mindful_quotes_data.js](mindful_quotes_data.js): 正念平靜 1000 金句與自動語音朗讀（資料只放在 `mindful_quotes_data.js` 一處）。
+- [manifest.webmanifest](manifest.webmanifest)、[sw.js](sw.js)、[pwa.js](pwa.js)、[assets/icons/](assets/icons/): PWA 安裝、離線快取與 LINE 轉開瀏覽器。
