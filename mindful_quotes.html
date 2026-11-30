@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <script src="pwa.js"></script>
-<title>正念平靜 1000 金句 · Mindfulness & Peace 1000 Quotes</title>
+<title>正念平靜 1500 金句 · Mindfulness & Peace 1500 Quotes</title>
 <style>
 :root{
   --navy:#0F1B2D;
@@ -713,8 +713,8 @@ body{padding-bottom:env(safe-area-inset-bottom);}
     <a href="index.html" class="brand" title="返回焦點討論生活羅盤">
       <div class="brand-mark">🧘</div>
       <div>
-        <h1>正念平靜 1000 金句 <span style="font-weight:400;font-size:13px;color:var(--text-dim);">Mindfulness &amp; Peace 1000 Quotes</span></h1>
-        <p>1000 句跨越世紀的正念覺知、心靈寧靜、斯多葛沉思與人生智慧</p>
+        <h1>正念平靜 1500 金句 <span style="font-weight:400;font-size:13px;color:var(--text-dim);">Mindfulness &amp; Peace 1500 Quotes</span></h1>
+        <p>1500 句跨越世紀的正念覺知、心靈寧靜、斯多葛沉思與人生智慧</p>
       </div>
     </a>
 
@@ -738,10 +738,10 @@ body{padding-bottom:env(safe-area-inset-bottom);}
     <div class="playback-info">
       <span class="playback-badge">🔊 播放中 Speaking</span>
       <span class="playback-quote" id="headerPlaybackText">"Smile, breathe, and go slowly."</span>
-      <span class="playback-index" id="headerPlaybackIndex">(1 / 1000)</span>
+      <span class="playback-index" id="headerPlaybackIndex">(1 / 1500)</span>
       <div class="playback-jump">
         <label style="font-size:11.5px;color:var(--text-dim);display:inline-flex;align-items:center;gap:3px;">
-          跳至 #<input type="number" id="headerJumpInput" min="1" max="1000" style="width:55px;padding:2px 4px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:11px;text-align:center;" onkeydown="if(event.key==='Enter') jumpToPlaybackNumber()">
+          跳至 #<input type="number" id="headerJumpInput" min="1" max="1500" style="width:55px;padding:2px 4px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:11px;text-align:center;" onkeydown="if(event.key==='Enter') jumpToPlaybackNumber()">
         </label>
         <button class="btn btn-sm" onclick="jumpToPlaybackNumber()" style="font-size:10.5px !important;padding:2px 7px !important;">Go</button>
       </div>
@@ -792,27 +792,27 @@ body{padding-bottom:env(safe-area-inset-bottom);}
   <div class="pillars-nav" id="pillarsNav">
     <button class="pillar-btn active" data-cat="all" onclick="setCategory('all')">
       <span>🌟 全部 All</span>
-      <span class="pillar-badge" id="badgeAll">1000</span>
+      <span class="pillar-badge" id="badgeAll">1500</span>
     </button>
     <button class="pillar-btn" data-cat="mindfulness" onclick="setCategory('mindfulness')">
       <span>🧘 正念覺知 Mindfulness</span>
-      <span class="pillar-badge" id="badgeMindfulness">200</span>
+      <span class="pillar-badge" id="badgeMindfulness">300</span>
     </button>
     <button class="pillar-btn" data-cat="peace" onclick="setCategory('peace')">
       <span>🕊️ 心靈寧靜 Inner Peace</span>
-      <span class="pillar-badge" id="badgePeace">200</span>
+      <span class="pillar-badge" id="badgePeace">300</span>
     </button>
     <button class="pillar-btn" data-cat="stoic" onclick="setCategory('stoic')">
       <span>🏛️ 斯多葛智慧 Stoic Wisdom</span>
-      <span class="pillar-badge" id="badgeStoic">200</span>
+      <span class="pillar-badge" id="badgeStoic">300</span>
     </button>
     <button class="pillar-btn" data-cat="resilience" onclick="setCategory('resilience')">
       <span>🌿 韌性慈悲 Resilience</span>
-      <span class="pillar-badge" id="badgeResilience">200</span>
+      <span class="pillar-badge" id="badgeResilience">300</span>
     </button>
     <button class="pillar-btn" data-cat="clarity" onclick="setCategory('clarity')">
       <span>🧭 焦點意圖 Purpose &amp; Clarity</span>
-      <span class="pillar-badge" id="badgeClarity">200</span>
+      <span class="pillar-badge" id="badgeClarity">300</span>
     </button>
     <button class="pillar-btn" data-cat="fav" onclick="setCategory('fav')">
       <span>⭐ 我的收藏 Favorites</span>
@@ -827,12 +827,12 @@ body{padding-bottom:env(safe-area-inset-bottom);}
       <input type="text" id="searchInput" class="search-input" placeholder="搜尋名句、作者、核心哲思關鍵字 (如：平靜、呼吸、Marcus Aurelius)..." oninput="handleSearch()">
     </div>
     <div class="toolbar-controls">
-      <span class="count-indicator" id="countIndicator">顯示 24 / 共 1000 句</span>
+      <span class="count-indicator" id="countIndicator">顯示 24 / 共 1500 句</span>
 
-      <div class="start-from-control" title="指定從第幾句開始連續朗讀 (1-1000)">
+      <div class="start-from-control" title="指定從第幾句開始連續朗讀 (1-1500)">
         <label for="startFromInput" class="start-from-label">
           <span id="startFromPrefix">從第</span>
-          <input type="number" id="startFromInput" min="1" max="1000" value="1" onkeydown="if(event.key==='Enter') startFromInputValue()">
+          <input type="number" id="startFromInput" min="1" max="1500" value="1" onkeydown="if(event.key==='Enter') startFromInputValue()">
           <span id="startFromSuffix">句</span>
         </label>
         <button class="btn btn-sm" onclick="startFromInputValue()" title="從指定句數開始連續朗讀">▶️ 播放 Play</button>
@@ -870,7 +870,7 @@ body{padding-bottom:env(safe-area-inset-bottom);}
   <!-- Load More / Show All -->
   <div class="load-more-wrap" id="loadMoreWrap">
     <button class="btn btn-primary" id="btnLoadMore" onclick="loadMore()">展開更多 (+24) Load More</button>
-    <button class="btn" id="btnShowAll" onclick="showAll()">一次顯示全部 1000 句 Show All 1000</button>
+    <button class="btn" id="btnShowAll" onclick="showAll()">一次顯示全部 1500 句 Show All 1500</button>
   </div>
 
 </div>
@@ -884,7 +884,7 @@ body{padding-bottom:env(safe-area-inset-bottom);}
 </div>
 
 <footer>
-  <p><strong>焦點討論生活羅盤 · 正念平靜 1000 金句</strong> · ORID Mindset &amp; Decision Compass</p>
+  <p><strong>焦點討論生活羅盤 · 正念平靜 1500 金句</strong> · ORID Mindset &amp; Decision Compass</p>
   <p style="margin-top:6px;">融合 4M / 4F / 6P 全人哲學 · 斯多葛心性修煉 · 正念減壓覺知 · 敏捷反思復盤</p>
   <p style="margin-top:8px;">
     <a href="index.html">← 🧭 返回主頁生活羅盤 (Back to Compass)</a> · 
@@ -1063,6 +1063,11 @@ function renderQuotes() {
   document.getElementById("countIndicator").textContent = isEn ?
     `Showing ${visible.length} / Total ${filtered.length} Quotes` :
     `顯示 ${visible.length} / 共 ${filtered.length} 句`;
+
+  const btnShowAll = document.getElementById("btnShowAll");
+  if (btnShowAll) {
+    btnShowAll.textContent = isEn ? `Show All ${filtered.length} Quotes` : `一次顯示全部 ${filtered.length} 句 Show All ${filtered.length}`;
+  }
 
   const loadMoreWrap = document.getElementById("loadMoreWrap");
   if (loadMoreWrap) {
