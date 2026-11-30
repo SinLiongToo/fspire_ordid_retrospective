@@ -7,7 +7,7 @@
 
    Bump CACHE when the precache list changes; old caches are removed on
    activate. */
-const CACHE = 'orid-v2';
+const CACHE = 'orid-v3';
 const SHELL = [
   './',
   './index.html',
